@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quiz: Funções Matemáticas</title>
+  <!-- Suporte a fórmulas matemáticas (LaTeX) -->
+  <script>
+    window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] } };
+  </script>
+  <script id="MathJax-script" async src="https://jsdelivr.net"></script>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      background: #f4f6f9;
+      color: #1e293b;
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .card {
+      background: #ffffff;
+      max-width: 650px;
+      width: 100%;
+      padding: 28px;
+      border-radius: 14px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    }
+    .tag {
+      display: inline-block;
+      background: #e0e7ff;
+      color: #3730a3;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    h1 { font-size: 1.4rem; margin: 0 0 8px; }
+    .progresso { font-size: 0.9rem; color: #64748b; margin-bottom: 20px; }
+    .pergunta { font-size: 1.1rem; font-weight: 600; line-height: 1.5; margin-bottom: 18px; }
+    .opcoes { display: flex; flex-direction: column; gap: 10px; }
+    button.opcao {
+      text-align: left;
+      padding: 14px 16px;
+      border: 2px solid #e2e8f0;
+      border-radius: 10px;
+      background: #fff;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    button.opcao:hover:not(:disabled) { border-color: #6366f1; background: #f8fafc; }
+    button.opcao.correta { border-color: #16a34a; background: #dcfce7; color: #14532d; }
+    button.opcao.errada { border-color: #dc2626; background: #fee2e2; color: #7f1d1d; }
+    button.opcao:disabled { cursor: default; }
+    .feedback {
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 10px;
+      background: #f1f5f9;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      display: none;
+    }
+    .btn-acao {
+      margin-top: 20px;
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 10px;
+      background: #4f46e5;
+      color: white;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: none;
+    }
+    .btn-acao:hover { background: #4338ca; }
+    .resultado-final { text-align: center; }
+    .nota { font-size: 2.5rem; font-weight: 800; color: #4f46e5; margin: 12px 0; }
+  </style>
+</head>
+<body>
+
+<div class="card" id="app">
+  <h1>Quiz: Funções Matemáticas</h1>
+  <div class="progresso" id="progresso"></div>
+  <span class="tag" id="topico"></span>
+  <div class="pergunta" id="pergunta"></div>
+  <div class="opcoes" id="opcoes"></div>
+  <div class="feedback" id="feedback"></div>
+  <button class="btn-acao" id="btn-proximo">Próxima questão</button>
+</div>
+
+<script>
+  const questoes = [
+    {
+      topico: "Definição de Função",
+      pergunta: "Qual das relações abaixo, do conjunto $A = \\{1, 2, 3\\}$ no conjunto $B = \\{1, 4, 9\\}$, representa uma função de $A$ em $B$?",
+      opcoes: [
+        "$f_1 = \\{(1,1), (2,4)\\}$",
+        "$f_2 = \\{(1,1), (2,4), (3,9), (1,9)\\}$",
+        "$f_3 = \\{(1,1), (2,4), (3,9)\\}$",
+        "$f_4 = \\{(1,4), (2,9)\\}$"
+      ],
+      correta: 2,
+      explicacao: "Todos os elementos do domínio $A$ ($1, 2$ e $3$) possuem um e apenas um correspondente no contradomínio $B$."
+    },
+    {
+      topico: "Domínio e Condições de Existência",
+      pergunta: "Dada a função real $f(x) = \\frac{1}{\\sqrt{x - 3}}$, qual é o seu domínio nos números reais?",
+      opcoes: [
+        "$D = \\{x \\in \\mathbb{R} \\mid x \\geq 3\\}$",
+        "$D = \\{x \\in \\mathbb{R} \\mid x > 3\\}$",
+        "$D = \\{x \\in \\mathbb{R} \\mid x \\neq 3\\}$",
+        "$D = \\{x \\in \\mathbb{R} \\mid x \\leq 3\\}$"
+      ],
+      correta: 1,
+      explicacao: "O radicando precisa ser positivo ($x - 3 > 0 \\implies x > 3$), pois não existe raiz real de número negativo nem divisão por zero."
+    },
+    {
+      topico: "Função Afim",
+      pergunta: "Considere a função afim $f(x) = -2x + 6$. É correto afirmar que essa função é:",
+      opcoes: [
+        "Decrescente e intercepta o eixo $y$ no ponto $(0, 6)$.",
+        "Crescente e intercepta o eixo $y$ no ponto $(0, -2)$.",
+        "Decrescente e intercepta o eixo $x$ no ponto $(6, 0)$.",
+        "Crescente e intercepta o eixo $y$ no ponto $(0, 6)$."
+      ],
+      correta: 0,
+      explicacao: "Como o coeficiente angular $a = -2 < 0$, a reta é decrescente. O termo independente $b = 6$ indica o corte no eixo $y$ em $(0, 6)$."
+    },
+    {
+      topico: "Aplicação de Função Afim",
+      pergunta: "Um motorista cobra R$ 5,00 fixos mais R$ 2,00 por km rodado. Qual a lei de $P(x)$ e o valor de uma corrida de 12 km?",
+      opcoes: [
+        "$P(x) = 5x + 2$; valor = R$ 62,00",
+        "$P(x) = 12x + 5$; valor = R$ 65,00",
+        "$P(x) = 2x + 12$; valor = R$ 36,00",
+        "$P(x) = 2x + 5$; valor = R$ 29,00"
+      ],
+      correta: 3,
+      explicacao: "A lei é $P(x) = 2x + 5$. Substituindo $x = 12$, obtemos $P(12) = 2(12) + 5 = 29$."
+    },
+    {
+      topico: "Função Quadrática - Vértice",
+      pergunta: "Dada a função quadrática $f(x) = x^2 - 6x + 8$, quais são as coordenadas do vértice da parábola?",
+      opcoes: [
+        "$V = (-3, 35)$",
+        "$V = (3, 1)$",
+        "$V = (3, -1)$",
+        "$V = (6, 8)$"
+      ],
+      correta: 2,
+      explicacao: "Calculamos $x_v = -\\frac{-6}{2(1)} = 3$ e substituímos na lei: $y_v = 3^2 - 6(3) + 8 = -1$."
+    },
+    {
+      topico: "Função Quadrática - Aplicação",
+      pergunta: "Uma bola tem altura dada por $h(t) = -t^2 + 4t$ ($t$ em segundos). Em qual instante $t > 0$ ela atinge o solo novamente?",
+      opcoes: [
+        "No instante $t = 2\\text{ s}$",
+        "No instante $t = 4\\text{ s}$",
+        "No instante $t = 1\\text{ s}$",
+        "No instante $t = 8\\text{ s}$"
+      ],
+      correta: 1,
+      explicacao: "Igualando $h(t) = 0$: $-t^2 + 4t = 0 \\implies -t(t - 4) = 0$. As raízes são $t = 0$ (saída) e $t = 4\\text{ s}$ (retorno ao solo)."
+    }
+  ];
+
+  let indice = 0;
+  let acertos = 0;
+
+  const elProgresso = document.getElementById("progresso");
+  const elTopico = document.getElementById("topico");
+  const elPergunta = document.getElementById("pergunta");
+  const elOpcoes = document.getElementById("opcoes");
+  const elFeedback = document.getElementById("feedback");
+  const btnProximo = document.getElementById("btn-proximo");
+
+  function carregarQuestao() {
+    const q = questoes[indice];
+    elProgresso.textContent = `Questão ${indice + 1} de ${questoes.length}`;
+    elTopico.textContent = q.topico;
+    elPergunta.innerHTML = q.pergunta;
+    elOpcoes.innerHTML = "";
+    elFeedback.style.display = "none";
+    btnProximo.style.display = "none";
+
+    q.opcoes.forEach((texto, i) => {
+      const btn = document.createElement("button");
+      btn.className = "opcao";
+      btn.innerHTML = texto;
+      btn.onclick = () => verificarResposta(i, btn);
+      elOpcoes.appendChild(btn);
+    });
+
+    if (window.MathJax) MathJax.typesetPromise();
+  }
+
+  function verificarResposta(escolhida, botaoClicado) {
+    const q = questoes[indice];
+    const botoes = elOpcoes.querySelectorAll("button");
+    botoes.forEach(b => b.disabled = true);
+
+    if (escolhida === q.correta) {
+      acertos++;
+      botaoClicado.classList.add("correta");
+      elFeedback.innerHTML = `<strong>Correto!</strong> ${q.explicacao}`;
+    } else {
+      botaoClicado.classList.add("errada");
+      botoes[q.correta].classList.add("correta");
+      elFeedback.innerHTML = `<strong>Incorreto.</strong> ${q.explicacao}`;
+    }
+
+    elFeedback.style.display = "block";
+    btnProximo.textContent = indice < questoes.length - 1 ? "Próxima questão" : "Ver resultado final";
+    btnProximo.style.display = "block";
+    if (window.MathJax) MathJax.typesetPromise();
+  }
+
+  btnProximo.onclick = () => {
+    indice++;
+    if (indice < questoes.length) {
+      carregarQuestao();
+    } else {
+      mostrarResultado();
+    }
+  };
+
+  function mostrarResultado() {
+    document.getElementById("app").innerHTML = `
+      <div class="resultado-final">
+        <h1>Quiz Concluído!</h1>
+        <p>Você acertou</p>
+        <div class="nota">${acertos} / ${questoes.length}</div>
+        <button class="btn-acao" style="display:block" onclick="location.reload()">Refazer Quiz</button>
+      </div>
+    `;
+  }

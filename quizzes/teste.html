@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -139,41 +140,89 @@
       pergunta: "Um motorista cobra R$ 5,00 fixos mais R$ 2,00 por km rodado. Qual a lei de $P(x)$ e o valor de uma corrida de 12 km?",
       opcoes: [
         "$P(x) = 5x + 2$; valor = R$ 62,00",
-        "$P(x) = 12x + 5$; valor = R$ 65,00",
-        "$P(x) = 2x + 12$; valor = R$ 36,00",
-        "$P(x) = 2x + 5$; valor = R$ 29,00"
-      ],
-      correta: 3,
-      explicacao: "A lei é $P(x) = 2x + 5$. Substituindo $x = 12$, obtemos $P(12) = 2(12) + 5 = 29$."
-    },
-    {
-      topico: "Função Quadrática - Vértice",
-      pergunta: "Dada a função quadrática $f(x) = x^2 - 6x + 8$, quais são as coordenadas do vértice da parábola?",
-      opcoes: [
-        "$V = (-3, 35)$",
-        "$V = (3, 1)$",
-        "$V = (3, -1)$",
-        "$V = (6, 8)$"
-      ],
-      correta: 2,
-      explicacao: "Calculamos $x_v = -\\frac{-6}{2(1)} = 3$ e substituímos na lei: $y_v = 3^2 - 6(3) + 8 = -1$."
-    },
-    {
-      topico: "Função Quadrática - Aplicação",
-      pergunta: "Uma bola tem altura dada por $h(t) = -t^2 + 4t$ ($t$ em segundos). Em qual instante $t > 0$ ela atinge o solo novamente?",
-      opcoes: [
-        "No instante $t = 2\\text{ s}$",
-        "No instante $t = 4\\text{ s}$",
-        "No instante $t = 1\\text{ s}$",
-        "No instante $t = 8\\text{ s}$"
+        "$P(x) = 2x + 5$; valor = R$ 29,00",
+        "$P(x) = 7x$; valor = R$ 84,00",
+        "$P(x) = 2x + 5$; valor = R$ 24,00"
       ],
       correta: 1,
-      explicacao: "Igualando $h(t) = 0$: $-t^2 + 4t = 0 \\implies -t(t - 4) = 0$. As raízes são $t = 0$ (saída) e $t = 4\\text{ s}$ (retorno ao solo)."
+      explicacao: "A taxa variável multiplica $x$ e a fixa é somada: $P(x) = 2x + 5$. Para $x = 12$, temos $P(12) = 2(12) + 5 = 29$."
+    },
+    {
+      topico: "Função Quadrática (Vértice)",
+      pergunta: "Qual é o valor mínimo assumido pela função quadrática $f(x) = x^2 - 6x + 5$?",
+      opcoes: [
+        "$-4$",
+        "$3$",
+        "$-5$",
+        "$5$"
+      ],
+      correta: 0,
+      explicacao: "O mínimo ocorre em $x_v = -\\frac{b}{2a} = \\frac{6}{2} = 3$. Substituindo na função: $f(3) = 3^2 - 6(3) + 5 = 9 - 18 + 5 = -4$."
+    },
+    {
+      topico: "Função Quadrática (Raízes)",
+      pergunta: "Sobre as raízes reais da função $g(x) = -x^2 + 4x - 4$, podemos afirmar que:",
+      opcoes: [
+        "Possui duas raízes reais distintas: $2$ e $-2$.",
+        "Não possui raízes reais.",
+        "Possui uma única raiz real dupla igual a $2$.",
+        "Possui uma única raiz real dupla igual a $-2$."
+      ],
+      correta: 2,
+      explicacao: "Calculando o discriminante: $\\Delta = 4^2 - 4(-1)(-4) = 16 - 16 = 0$. Logo, há raiz dupla $x = \\frac{-4}{2(-1)} = 2$."
+    },
+    {
+      topico: "Função Composta",
+      pergunta: "Se $f(x) = 2x + 1$ e $g(x) = x^2 - 3$, qual é o valor de $f(g(2))$?",
+      opcoes: [
+        "$3$",
+        "$22$",
+        "$2$",
+        "$5$"
+      ],
+      correta: 0,
+      explicacao: "Primeiro calculamos $g(2) = 2^2 - 3 = 1$. Em seguida, aplicamos em $f$: $f(1) = 2(1) + 1 = 3$."
+    },
+    {
+      topico: "Função Inversa",
+      pergunta: "Qual é a função inversa $f^{-1}(x)$ da função bijetora $f(x) = 3x - 6$?",
+      opcoes: [
+        "$f^{-1}(x) = \\frac{x - 6}{3}$",
+        "$f^{-1}(x) = \\frac{x + 6}{3}$",
+        "$f^{-1}(x) = 3x + 6$",
+        "$f^{-1}(x) = \\frac{1}{3x - 6}$"
+      ],
+      correta: 1,
+      explicacao: "Trocando $x$ por $y$: $x = 3y - 6 \\implies 3y = x + 6 \\implies y = \\frac{x + 6}{3}$."
+    },
+    {
+      topico: "Função Exponencial",
+      pergunta: "Uma cultura de bactérias dobra de quantidade a cada hora, seguindo $Q(t) = 100 \\cdot 2^t$. Em quantas horas haverá $3.200$ bactérias?",
+      opcoes: [
+        "$4$ horas",
+        "$5$ horas",
+        "$6$ horas",
+        "$16$ horas"
+      ],
+      correta: 1,
+      explicacao: "Fazendo $100 \\cdot 2^t = 3200 \\implies 2^t = 32$. Como $32 = 2^5$, concluímos que $t = 5$ horas."
+    },
+    {
+      topico: "Função Logarítmica",
+      pergunta: "Qual é o valor de $f(8)$ para a função logarítmica $f(x) = \\log_2(x) + 3$?",
+      opcoes: [
+        "$5$",
+        "$6$",
+        "$7$",
+        "$11$"
+      ],
+      correta: 1,
+      explicacao: "Como $2^3 = 8$, temos $\\log_2(8) = 3$. Somando $3$, resulta em $f(8) = 3 + 3 = 6$."
     }
   ];
 
-  let indice = 0;
-  let acertos = 0;
+  let indiceAtual = 0;
+  let pontuacao = 0;
 
   const elProgresso = document.getElementById("progresso");
   const elTopico = document.getElementById("topico");
@@ -183,33 +232,35 @@
   const btnProximo = document.getElementById("btn-proximo");
 
   function carregarQuestao() {
-    const q = questoes[indice];
-    elProgresso.textContent = `Questão ${indice + 1} de ${questoes.length}`;
+    const q = questoes[indiceAtual];
+    elProgresso.textContent = `Questão ${indiceAtual + 1} de ${questoes.length}`;
     elTopico.textContent = q.topico;
     elPergunta.innerHTML = q.pergunta;
     elOpcoes.innerHTML = "";
     elFeedback.style.display = "none";
     btnProximo.style.display = "none";
 
-    q.opcoes.forEach((texto, i) => {
+    q.opcoes.forEach((texto, idx) => {
       const btn = document.createElement("button");
       btn.className = "opcao";
       btn.innerHTML = texto;
-      btn.onclick = () => verificarResposta(i, btn);
+      btn.onclick = () => verificarResposta(idx, btn);
       elOpcoes.appendChild(btn);
     });
 
-    if (window.MathJax) MathJax.typesetPromise();
+    if (window.MathJax && MathJax.typesetPromise) {
+      MathJax.typesetPromise();
+    }
   }
 
   function verificarResposta(escolhida, botaoClicado) {
-    const q = questoes[indice];
-    const botoes = elOpcoes.querySelectorAll("button");
-    botoes.forEach(b => b.disabled = true);
+    const q = questoes[indiceAtual];
+    const botoes = elOpcoes.querySelectorAll("button.opcao");
+    botoes.forEach((b) => (b.disabled = true));
 
     if (escolhida === q.correta) {
-      acertos++;
       botaoClicado.classList.add("correta");
+      pontuacao++;
       elFeedback.innerHTML = `<strong>Correto!</strong> ${q.explicacao}`;
     } else {
       botaoClicado.classList.add("errada");
@@ -218,14 +269,17 @@
     }
 
     elFeedback.style.display = "block";
-    btnProximo.textContent = indice < questoes.length - 1 ? "Próxima questão" : "Ver resultado final";
+    btnProximo.textContent = indiceAtual < questoes.length - 1 ? "Próxima questão" : "Ver resultado final";
     btnProximo.style.display = "block";
-    if (window.MathJax) MathJax.typesetPromise();
+
+    if (window.MathJax && MathJax.typesetPromise) {
+      MathJax.typesetPromise();
+    }
   }
 
   btnProximo.onclick = () => {
-    indice++;
-    if (indice < questoes.length) {
+    indiceAtual++;
+    if (indiceAtual < questoes.length) {
       carregarQuestao();
     } else {
       mostrarResultado();
@@ -233,12 +287,20 @@
   };
 
   function mostrarResultado() {
-    document.getElementById("app").innerHTML = `
+    const app = document.getElementById("app");
+    const percentual = Math.round((pontuacao / questoes.length) * 100);
+    app.innerHTML = `
       <div class="resultado-final">
         <h1>Quiz Concluído!</h1>
-        <p>Você acertou</p>
-        <div class="nota">${acertos} / ${questoes.length}</div>
+        <div class="nota">${pontuacao} / ${questoes.length}</div>
+        <p>Você acertou <strong>${percentual}%</strong> das questões sobre Funções Matemáticas.</p>
         <button class="btn-acao" style="display:block" onclick="location.reload()">Refazer Quiz</button>
       </div>
     `;
   }
+
+  carregarQuestao();
+</script>
+
+</body>
+</html>
